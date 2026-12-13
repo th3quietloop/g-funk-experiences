@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#90b3d0">
+  <title>Low &amp; Slow — g funk Museum</title>
+  <meta name="description" content="A 50-second ride through Los Angeles, Long Beach and the records behind g funk.">
+  <link rel="icon" href="/ride/mark.webp">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <filter id="letterpress" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0"/></filter>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 2 22 12 5 22 Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 3v18M17 3v18" stroke-width="5"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+    <symbol id="audible" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 5q7 7 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 3v7h7"/></symbol>
+  </svg>
+  <main id="ride" data-stop="0" aria-label="Low and Slow, an interactive ride through g funk">
+    <div id="stage">
+      <div class="paper" aria-hidden="true">
+        <img class="day" alt="" src="/ride/day.webp" fetchpriority="high">
+        <div class="red"></div>
+        <div class="cream"></div>
+        <div class="ink"></div>
+        <img class="night" alt="" src="/ride/dusk.webp">
+      </div>
+      <div id="chapters">
+        <section class="cover"><h1 class="bill">Low &amp; <span>slow</span></h1></section>
+        <section class="side right" aria-hidden="true">
+          <div><h2>Out of <br>tapes</h2><p>Los Angeles, 1991. The DJ ran out of music. Warren g sent a friend to the car for a tape.</p></div>
+        </section>
+        <section class="demo" aria-hidden="true">
+          <h2 class="bill">1992</h2>
+          <p>Dr. Dre heard the 213 demo. Snoop joined him on <em>The Chronic</em>.</p>
+        </section>
+        <section class="side left" aria-hidden="true">
+          <div><h2>The first <br>loop</h2><p>Warren g found a Leon Haywood record in Carson. Dre looped it for “Nuthin’ but a ‘g’ Thang.”</p></div>
+        </section>
+        <section class="beat" aria-hidden="true">
+          <h2 class="bill">The beat</h2>
+        </section>
+        <section class="end" aria-hidden="true">
+          <h2 class="bill">Ride on</h2>
+        </section>
+      </div>
+      <div class="shade"></div>
+      <div id="backup" aria-hidden="true" data-pose="0"><img src="/ride/still-0.webp" alt="" fetchpriority="high"></div>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <header>
+        <button id="home" aria-label="g funk Museum, return to the start"><img alt="g funk" src="/ride/mark.webp"> <span>Museum</span></button>
+        <nav><button id="volume" aria-label="Listen to records" aria-haspopup="dialog"><svg><use href="#music"/></svg></button><button id="index">Menu</button></nav>
+      </header>
+    </div>
+    <div role="status" id="status"></div>
+    <footer>
+      <audio id="recording" preload="none" playsinline hidden></audio>
+      <div class="playback">
+        <button id="run" aria-label="Play the ride" aria-description="With Regulate by Warren g and Nate Dogg."><svg aria-hidden="true"><use href="#play"/></svg><span aria-hidden="true">0:50</span></button>
+        <button id="mute" hidden aria-label="Mute Regulate"><svg aria-hidden="true"><use href="#audible"/></svg><span>Regulate</span></button>
+      </div>
+      <button id="next" aria-label="Next scene"><svg><use href="#forward"/></svg></button>
+      <div class="count"><button id="back" aria-label="Previous scene"><svg><use href="#forward"/></svg></button><span id="number">01 / 06</span></div>
+    </footer>
+    <label id="line"><input type="range" min="0" max="50" value="0" step="0.1" aria-label="Ride position in seconds"><i></i></label>
+    <dialog id="listening" aria-label="Song previews">
+      <div class="listen-head">
+        <h2>On record</h2>
+        <button id="done" aria-label="Close song previews"><svg viewBox="0 0 24 24"><path d="M4 4 20 20M20 4 4 20"/></svg></button>
+      </div>
+      <div id="cuts"></div>
+      <p id="notice" role="status">Previews provided courtesy of iTunes</p>
+    </dialog>
+    <dialog aria-label="Ride menu" id="navigation">
+      <div class="head"><span>g funk Museum</span><button id="close">Close <svg viewBox="0 0 24 24"><path d="M4 4 20 20M20 4 4 20"/></svg></button></div>
+      <div class="jumps"></div>
+      <div class="notes">
+        <button id="motion">Reduce motion</button>
+        <p>Story from Pitchfork and the Library of Congress.</p>
+      </div>
+    </dialog>
+  </main>
+  <div id="road" aria-hidden="true"></div>
+  <script type="module" src="/src/ride/main.ts"></script>
+</body>
+</html>

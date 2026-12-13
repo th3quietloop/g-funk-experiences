@@ -1,0 +1,49 @@
+{
+  "name": "g-funk-museum",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5264",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4264",
+    "start": "npm run preview",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "moderate": "node tools/moderate.mjs",
+    "pack:ride": "node tools/ride/pack.mjs",
+    "stage": "tsc --noEmit && node tools/stage.mjs",
+    "moderate:public": "node tools/moderate.mjs --hosted",
+    "stage:garage": "tsc --noEmit && node tools/garage/stage.mjs",
+    "dev:garage": "vite --host 127.0.0.1 --port 5266 --open /garage.html",
+    "check": "npm test && npm run build && node tools/check-pages.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@vercel/blob": "2.9.0",
+    "d3-geo": "^3.1.2",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,201 @@
+.workshop {
+  background: var(--paper);
+}
+.wheel-view {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 74svh);
+  margin: auto;
+  user-select: none;
+}
+.wheel-view img,
+.wheel-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.wheel-view canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+.wheel-view[data-view='live'] canvas {
+  opacity: 1;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.wheel-view canvas:active {
+  cursor: grabbing;
+}
+.wheel-view canvas:focus-visible {
+  outline: 2px solid var(--redText);
+}
+.workshop h2 {
+  font-size: clamp(54px, min(9.6vw, 15svh), 205px);
+  margin: 15px 0 24px;
+  line-height: 0.99;
+}
+.workshop h2 span {
+  color: var(--red);
+}
+.wheel-tools,
+.finishes,
+.part-list,
+.finishes label,
+.garage-bottom,
+.inspect-wheel {
+  display: flex;
+  align-items: center;
+}
+.wheel-tools {
+  gap: 1.75vw;
+  flex-wrap: wrap;
+}
+.wheel-tools .pill {
+  gap: 9px;
+}
+.wheel-tools .pill:hover {
+  background: var(--redText);
+}
+.workshop .text-btn {
+  gap: 7px;
+  font-size: 16px;
+}
+.part-list,
+.finishes {
+  width: 100%;
+  gap: 7px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.workshop .stage-band {
+  margin-top: 15px;
+  padding-top: 10px;
+}
+.part-list button,
+.finishes button,
+.finishes label {
+  font-size: clamp(13px, 1.09vw, 20px);
+  font-weight: 660;
+  letter-spacing: -0.025em;
+  min-height: 44px;
+}
+.finishes label {
+  cursor: pointer;
+  gap: 6px;
+}
+.finishes input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--redText);
+  margin: 0;
+}
+.part-list button[aria-pressed='true'],
+.finishes button[aria-pressed='true'] {
+  color: var(--redText);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+.part-list button:hover,
+.finishes button:hover,
+.inspect-wheel:hover {
+  color: var(--redText);
+}
+.part-note {
+  font-size: clamp(16px, 1.2vw, 22px);
+  max-width: 38ch;
+  min-height: 4.4em;
+  margin-top: 7px;
+}
+.garage-bottom {
+  justify-content: center;
+  gap: 1.4vw;
+  margin-top: 10px;
+}
+.inspect-wheel {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+  gap: 7px;
+  font-weight: 710;
+}
+.inspect-wheel img {
+  width: 34px;
+  transition: transform 0.62s var(--curve);
+}
+.inspect-wheel:hover img {
+  transform: rotate(135deg);
+}
+@media (max-width: 910px) and (orientation: portrait), (max-width: 740px) {
+  .wheel-view {
+    width: min(100%, 40svh);
+  }
+  .workshop .stage-body {
+    padding-block: 14px;
+    gap: 17px;
+  }
+  .workshop h2 {
+    font-size: clamp(45px, 13vw, 82px);
+    margin: 8px 0 15px;
+  }
+  .workshop h2 br {
+    display: none;
+  }
+  .workshop h2 span:before {
+    content: ' ';
+  }
+  .wheel-tools {
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .wheel-tools .pill {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .wheel-tools .text-btn {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .wheel-tools svg {
+    width: 17px;
+  }
+  .workshop .stage-band {
+    padding-top: 3px;
+    margin-top: 8px;
+  }
+  .part-note {
+    font-size: 15px;
+    min-height: 3.5em;
+  }
+  .garage-bottom {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .inspect-wheel {
+    font-size: 13px;
+  }
+  .inspect-wheel img {
+    width: 28px;
+  }
+}
+@media (max-width: 370px) {
+  .finishes button,
+  .finishes label {
+    font-size: 12px;
+  }
+  .finishes input {
+    width: 14px;
+  }
+  .wheel-tools .pill {
+    padding: 8px 12px;
+  }
+  .garage-bottom {
+    gap: 5px;
+  }
+  .garage-bottom .mono {
+    font-size: 9px;
+  }
+}

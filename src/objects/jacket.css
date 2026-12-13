@@ -1,0 +1,140 @@
+.jacket {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100/86;
+  container-type: inline-size;
+  perspective: 210cqw;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.jacket .cardboard,
+.jacket .pressing {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--curve);
+}
+.jacket .cardboard {
+  width: 79%;
+  left: 2%;
+  top: 4%;
+  transform: rotateY(-10deg) rotateX(1deg) rotateZ(-1.6deg);
+  background: #2a251f;
+  box-shadow: 0.2cqw 1.15cqw 1.35cqw #2d1a1038;
+}
+.cardboard:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2%;
+  background: #342d25;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  box-shadow: inset 1px 0 #d8ccbc;
+}
+.cardboard:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 0.26cqw #251f2121,
+    inset 0.95cqw 0 0.4cqw -0.6cqw #fff7,
+    inset 1.5cqw 0 1.3cqw -1.12cqw #200b0994;
+}
+.cardboard img,
+.pressing img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.jacket .pressing {
+  width: 75%;
+  left: 23%;
+  top: 6%;
+  transform: rotateY(-10deg) translateZ(-1cqw) rotate(-20deg);
+  filter: drop-shadow(0.3cqw 0.8cqw 0.45cqw #20100b30);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sleeve:hover .pressing,
+  .sleeve:focus-visible .pressing {
+    transform: rotateY(0deg) translateZ(-1cqw) rotate(48deg);
+  }
+  .sleeve:hover .cardboard,
+  .sleeve:focus-visible .cardboard {
+    transform: translateX(-3%) rotateY(-24deg) rotateZ(-3deg) scale(0.91);
+  }
+}
+.album-player {
+  margin: 16px 0 0;
+}
+.jacket-play {
+  display: block;
+  width: min(100%, 57svh);
+  margin: auto;
+}
+.jacket-play .jacket {
+  aspect-ratio: 1.52;
+  perspective: 1100px;
+}
+.jacket-play .cardboard {
+  width: 60%;
+  top: 4.4%;
+  left: 4.5%;
+  transform: rotateY(-9deg) rotateZ(-2deg);
+}
+.jacket-play .pressing {
+  width: 56%;
+  top: 7%;
+  left: 40%;
+  transform: none;
+  animation: pull-record 0.88s var(--curve) both;
+}
+@keyframes pull-record {
+  from {
+    transform: translateX(-36%) rotate(-95deg);
+  }
+  to {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+.album-player[data-playing='true'] .cardboard {
+  transform: translateX(-6%) rotateY(-16deg) rotateZ(-2deg) scale(0.96);
+}
+/* The record turns under fixed studio lights. Only the paper print changes orientation. */
+.album-player .paper-center {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(16.45%);
+  background: center / contain url('/objects/pressing.webp');
+  animation: vinyl-play 1.8s linear infinite paused;
+}
+.album-player[data-playing='true'] .paper-center {
+  animation-play-state: running;
+}
+@keyframes vinyl-play {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.album-player .preview-wave .highlight {
+  display: none;
+}
+.album-player .sample-row {
+  margin-top: 14px;
+  border-top: 1px solid;
+}
+.album-player .sample-row h4 {
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-player[data-playing='true'] .cardboard {
+    transform: rotateY(-9deg) rotateZ(-2deg);
+  }
+}

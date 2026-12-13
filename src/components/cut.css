@@ -1,0 +1,330 @@
+:root {
+  --curve: cubic-bezier(0.23, 0.8, 0.19, 1);
+  --screen: calc(100svh - var(--head) - var(--radio) - var(--safe));
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sequence {
+  --enter: 1;
+  --zoom: 1;
+  --ex: 0;
+  --edges: 0;
+  --shrink: 1;
+  --lift: 0%;
+  --wipe: 0%;
+  position: relative;
+  color: var(--paper);
+  background: #c9341a;
+}
+.scene-0 {
+  color: var(--red);
+  background: var(--paper);
+  --poster-height: clamp(305px, var(--screen), 65vw);
+  height: calc(var(--poster-height) + 86svh);
+  --label: 1;
+  --crop: 0;
+  --x: 0px;
+  --y: 0px;
+}
+.scene-2 {
+  background: #193466;
+}
+.scene-3 {
+  background: var(--paper);
+  color: var(--black);
+}
+.scene-4 {
+  background: #151411;
+  color: #f3492c;
+}
+.scene-5 {
+  background: #c9341a;
+}
+.cut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 360px;
+  height: min(76svh, 59vw);
+  container-type: size;
+}
+.scene-0 .cut {
+  position: sticky;
+  top: var(--head);
+  min-height: 0;
+  height: var(--poster-height);
+}
+.era,
+.fold {
+  position: absolute;
+  inset: 0;
+}
+.era {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.fold {
+  clip-path: inset(var(--y) var(--x) calc(var(--y) + var(--wipe)));
+  color: var(--black);
+  transform: translateY(calc(-1 * var(--lift))) scale(var(--shrink));
+}
+.fold:after {
+  content: '';
+  position: absolute;
+  inset: var(--y) var(--x);
+  border: 4px solid var(--red);
+  pointer-events: none;
+  opacity: var(--edges);
+}
+.poster {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+}
+.poster-copy {
+  opacity: var(--label);
+  translate: 0 calc((var(--label) - 1) * 10%);
+}
+.cruise {
+  translate: calc(-19% * var(--crop)) 0;
+}
+.digits {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 91%;
+  top: 44%;
+  transform: translateY(-50%) scale(var(--zoom));
+  font: 400 min(28vw, 61cqh)/1 var(--display);
+  letter-spacing: -0.025em;
+}
+.digits > div {
+  display: flex;
+  align-items: center;
+}
+.reel {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  padding-right: 0.03em;
+}
+.reel b {
+  display: block;
+  font-weight: 400;
+  height: 1em;
+  line-height: 1em;
+}
+.reel span {
+  display: block;
+}
+.era figure {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(29vw, 65cqh);
+  transform: translate(-50%, -50%) translateY(calc((1 - var(--enter)) * 38% - var(--ex) * 20%))
+    scale(calc(0.73 + 0.27 * var(--enter))) rotate(calc((1 - var(--enter)) * -7deg));
+  border: 1.5px solid currentColor;
+  padding: 6px;
+  aspect-ratio: 1;
+}
+.era figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.era .art-tape,
+.era .art-wheel {
+  border: none;
+  padding: 0;
+}
+.era .art-tape {
+  width: min(35vw, 84cqh);
+  aspect-ratio: 1500/960;
+}
+.art-tape .cassette-art {
+  transform: perspective(1000px) rotateY(calc((1 - var(--enter)) * 73deg - var(--ex) * 46deg)) rotate(-7deg);
+}
+.era .art-wheel img {
+  object-fit: contain;
+  transform: rotate(calc((var(--enter) - 1) * 150deg + var(--ex) * 90deg));
+}
+.era .art-vinyl {
+  border: none;
+  clip-path: circle(47%);
+  rotate: 0deg;
+}
+.art-vinyl img {
+  transform: rotate(calc(var(--enter) * 160deg));
+  border-radius: 50%;
+}
+.cut-caption {
+  opacity: var(--credit, 1);
+  position: absolute;
+  display: flex;
+  gap: 1.3vw;
+  align-items: baseline;
+  bottom: 5%;
+  font-size: clamp(16px, 1.75vw, 36px);
+  transform: translateY(calc((1 - var(--enter)) * 6vh));
+}
+.cut-caption b {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.cut-caption em {
+  font-family: Georgia, serif;
+}
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .scene-0 {
+    --poster-height: clamp(422px, var(--screen), 204vw);
+    height: calc(var(--poster-height) + 75svh);
+  }
+  .cruise {
+    translate: 0 calc(-28cqh * var(--crop));
+    scale: calc(1 + var(--crop) * 0.22);
+  }
+  .cut {
+    height: 57svh;
+    min-height: 300px;
+  }
+  .digits {
+    font-size: min(31vw, 49cqh);
+    width: 97%;
+  }
+  .era figure {
+    width: min(33vw, 62cqh);
+    padding: 3px;
+  }
+  .cut-caption {
+    display: grid;
+    text-align: center;
+    gap: 3px;
+    bottom: 11%;
+  }
+  .scene-0 .cut-caption {
+    bottom: max(10%, calc(56% - 20vw - 84px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster h1 span {
+    animation: lift-title 0.66s var(--curve) both;
+  }
+  .poster h1 span + span {
+    animation-delay: 0.09s;
+  }
+  .poster-copy p,
+  .poster-copy a {
+    animation: slide-in 0.55s 0.2s var(--curve) both;
+  }
+  .poster-copy a {
+    animation-delay: 0.27s;
+  }
+  .sheet[open] {
+    animation: sheet 0.38s var(--curve);
+  }
+  .chapter.is-here .chapter-title,
+  .chapter.is-here .spread {
+    animation: slide-in 0.62s var(--curve) both;
+  }
+  .chapter.is-here .spread {
+    animation-delay: 0.07s;
+  }
+}
+@keyframes lift-title {
+  from {
+    clip-path: inset(0 0 100%);
+    translate: 0 0.38em;
+  }
+  to {
+    clip-path: inset(-4% -3%);
+    translate: 0 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    translate: 0 27px;
+    opacity: 0;
+  }
+  to {
+    translate: 0;
+    opacity: 1;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateX(100%);
+  }
+  65% {
+    transform: translateX(10%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sequence {
+    display: none;
+  }
+  .scene-0 {
+    display: block;
+    height: auto;
+  }
+  .scene-0 .cut {
+    position: relative;
+    top: 0;
+  }
+  .fold {
+    transform: none;
+    clip-path: none;
+  }
+  .fold:after,
+  .era {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    view-transition-name: masthead;
+  }
+  .radio {
+    view-transition-name: radio;
+  }
+  ::view-transition-old(root) {
+    animation: push-page 0.52s var(--curve) both;
+  }
+  ::view-transition-new(root) {
+    animation: veil 0.55s var(--curve) both;
+  }
+  ::view-transition-group(masthead),
+  ::view-transition-group(radio) {
+    z-index: 5;
+    animation-duration: 0s;
+  }
+}
+@keyframes push-page {
+  to {
+    transform: translateY(-14vh) scale(0.92);
+  }
+}
+@media (max-width: 700px) and (orientation: landscape) and (max-height: 520px) {
+  .scene-0 {
+    --poster-height: max(220px, var(--screen));
+  }
+  .scene-0 .cut-caption {
+    display: flex;
+    bottom: 4%;
+    font-size: 14px;
+    gap: 12px;
+  }
+}

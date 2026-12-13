@@ -1,0 +1,37 @@
+.cassette-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1500/960;
+  user-select: none;
+}
+.cassette-art canvas {
+  display: block;
+  width: 100%;
+}
+.cassette-art img.hub {
+  position: absolute;
+  top: 49.61%;
+  left: 29.55%;
+  translate: -50% -50%;
+  width: 14.18%;
+  height: auto;
+}
+.cassette-art img.hub:last-child {
+  left: 70.45%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cassette-art .hub {
+    animation: reel-spin 1.38s linear infinite paused;
+  }
+  .cassette-art.turning .hub {
+    animation-play-state: running;
+  }
+  .cassette-art .hub:last-child {
+    animation-duration: 1.78s;
+  }
+}
+@keyframes reel-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}

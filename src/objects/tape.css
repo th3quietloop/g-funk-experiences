@@ -1,0 +1,179 @@
+.mixtape {
+  background: #123269;
+  color: var(--paper);
+}
+.mixtape .stage-top .circle:hover,
+.mixtape .pill {
+  background: var(--paper);
+  color: #102750;
+}
+.mixtape .stage-top .circle:hover {
+  border-color: var(--paper);
+}
+.mixtape :focus-visible {
+  outline: 2px solid white;
+}
+.flip-tape {
+  display: block;
+  width: min(100%, 99svh);
+  margin: auto;
+  perspective: 1200px;
+}
+.face {
+  filter: drop-shadow(0 1.4vw 1vw #06142a66);
+  animation: turn-over 0.55s var(--curve) both;
+}
+@keyframes turn-over {
+  from {
+    transform: rotateY(-93deg) rotateZ(4deg);
+  }
+  to {
+    transform: rotateY(0);
+  }
+}
+.mixtape .stage-controls {
+  margin-top: 1em;
+}
+.tape-sides,
+.tape-label,
+.tape-listen,
+.inks,
+.inks button,
+.tape-tool {
+  display: flex;
+  align-items: center;
+}
+.tape-sides {
+  gap: clamp(16px, 2vw, 38px);
+}
+.tape-sides button {
+  font: 400 clamp(48px, min(5.6vw, 11svh), 112px)/1.15 var(--display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.tape-sides button[aria-pressed='false'] {
+  color: #acb9d0;
+}
+.tape-sides button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.065em;
+  text-underline-offset: 0.12em;
+}
+.tape-label {
+  gap: 12px;
+  margin-top: clamp(26px, 5svh, 46px);
+}
+.tape-label input {
+  background: none;
+  border: none;
+  min-width: 0;
+  flex: 1;
+  font-size: clamp(18px, 1.7vw, 32px);
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  padding: 6px 0;
+}
+.tape-label input::placeholder {
+  color: #c6ccda;
+}
+.inks {
+  gap: 0;
+}
+.inks button {
+  min-height: 44px;
+  min-width: 36px;
+  justify-content: center;
+}
+.inks span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--paper);
+  width: 27px;
+  height: 27px;
+}
+.tape-record .mono {
+  width: 100%;
+  display: block;
+  margin-bottom: 4px;
+  white-space: pre-wrap;
+}
+.tape-record .pill {
+  padding: 12px 22px;
+  gap: 9px;
+}
+.tape-listen {
+  gap: 12px;
+  margin-top: 18px;
+  font-size: clamp(13px, 1.1vw, 19px);
+}
+.tape-listen .tape-tool {
+  margin-left: auto;
+}
+.tape-tool {
+  gap: 6px;
+  font-weight: 650;
+  font-size: clamp(13px, 1.05vw, 17px);
+  min-height: 44px;
+  letter-spacing: -0.02em;
+}
+.tape-tool svg {
+  width: 17px;
+  height: 17px;
+}
+.tape-files {
+  justify-content: space-between;
+  gap: 6px;
+}
+.mixtape [role='status'] {
+  min-height: 1.5em;
+  font-size: 13px;
+}
+.tape-tool:enabled:hover {
+  text-decoration: underline;
+}
+@media (max-width: 740px), (max-width: 910px) and (orientation: portrait) {
+  .flip-tape {
+    width: min(100%, 54svh);
+  }
+  .mixtape .stage-body {
+    padding: 20px 0 8px;
+    gap: 16px;
+  }
+  .mixtape .stage-controls {
+    margin-top: 0;
+  }
+  .tape-label {
+    margin-top: 18px;
+  }
+  .tape-listen {
+    margin-top: 12px;
+  }
+  .tape-listen .circle {
+    width: 40px;
+    min-height: 40px;
+  }
+  .tape-label input {
+    font-size: 17px;
+  }
+  .tape-sides button {
+    font-size: clamp(38px, 10.5vw, 64px);
+  }
+}
+@media (max-width: 360px) {
+  .tape-tool {
+    font-size: 12px;
+  }
+  .tape-listen {
+    gap: 8px;
+  }
+  .tape-tool svg {
+    width: 14px;
+  }
+  .inks button {
+    min-width: 30px;
+  }
+  .tape-files .tape-tool:nth-child(2) svg {
+    display: none;
+  }
+}

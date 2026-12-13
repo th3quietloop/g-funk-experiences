@@ -1,0 +1,18 @@
+* text=auto
+*.mjs text eol=lf
+*.sh text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.py text eol=lf
+*.blend binary
+*.bin binary
+*.glb binary
+*.mp4 binary
+*.docx binary
+*.webp binary
+*.jpg binary
+*.png binary
+
+# Preserve the bundled store badge and the generated standalone page.
+public/**/itunes.svg -whitespace
+share/Low-and-Slow.html linguist-generated=true -diff -whitespace
